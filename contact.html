@@ -1,0 +1,211 @@
+<!-- contact.html -->
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kontak — Gradasi Ungu & Pink</title>
+</head>
+<style>
+    :root {
+        --grad-1: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
+        font-family: Inter, system-ui, Segoe UI, Roboto;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background: var(--grad-1);
+        color: white;
+        font-family: Inter, sans-serif;
+    }
+
+    .top-link {
+        text-align: center;
+        padding-top: 20px;
+    }
+
+    .content {
+        text-align: center;
+        padding: 150px;
+        flex-grow: 1;
+    }
+
+    footer {
+        text-align: center;
+        padding: 12px;
+        opacity: .8;
+        font-size: 14px;
+        margin-top: auto;
+    }
+
+    .chat-circle {
+        display: inline-block;
+        padding: 12px 28px;
+        border: 3px solid #33c722;
+        border-radius: 50px;
+        color: #33c722;
+        font-weight: bold;
+        text-decoration: none;
+        transition: .3s;
+    }
+
+    .chat-circle:hover {
+        background: #33c722;
+        color: white;
+    }
+
+    #contact {
+        width: 100%;
+    }
+</style>
+
+<body>
+
+    <!-- Kontak Section -->
+    <section id="contact" class="py-16 bg-gray-100">
+        <div class="top-link">
+            <a href="index.html">← Kembali ke Beranda</a>
+        </div>
+
+        <div class="content">
+            <h2>Hubungi Kami</h2>
+            <p>Butuh bantuan? Chat kami sekarang!</p>
+
+            <a href="https://wa.me/62876543210?text=Halo%20Kynwear%20Store%2C%20saya%20ingin%20bertanya%20tentang%20produk."
+               class="chat-circle" target="_blank">
+                Chat WhatsApp
+            </a>
+
+            <p>Nomor:089876543210</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-8 text-center">
+        <p>&copy; 2025 Kynwear Store. Semua hak dilindungi.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        function addToCart(name, price, image) {
+            const item = { name, price, image, quantity: 1 };
+            const existing = cart.find(i => i.name === name);
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cart.push(item);
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            alert(${name} ditambahkan ke keranjang!);
+        }
+
+        function updateCartCount() {
+            document.getElementById('cart-count').textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+        }
+
+        function openCart() {
+            document.getElementById('cart-modal').classList.remove('hidden');
+            renderCart();
+        }
+
+        function closeCart() {
+            document.getElementById('cart-modal').classList.add('hidden');
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items');
+            if (cart.length === 0) {
+                container.innerHTML = '<p class="text-center text-gray-500">Keranjang kosong.</p>';
+                document.getElementById('cart-total').textContent = '0';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+            cart.forEach((item, index) => {
+                const subtotal = item.price * item.quantity;
+                total += subtotal;
+                html += `
+                    <div class="flex justify-between items-center mb-4 p-2 border-b">
+                        <div class="flex items-center">
+                            <img src="${item.image}" alt="${item.name}" class="w-12 h-12 object-cover rounded mr-3">
+                            <div>
+                                <p class="font-semibold">${item.name}</p>
+                                <p class="text-sm text-gray-600">Rp ${item.price.toLocaleString()} x ${item.quantity}</p>
+                            </div>
+                        </div>
+                        <div>
+                            <button onclick="updateQuantity(${index}, -1)" class="text-gray-500 mr-2">-</button>
+                            <span>${item.quantity}</span>
+                            <button onclick="updateQuantity(${index}, 1)" class="text-gray-500 ml-2">+</button>
+                            <button onclick="removeFromCart(${index})" class="text-red-500 ml-2">Hapus</button>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+            document.getElementById('cart-total').textContent = total.toLocaleString();
+        }
+
+        function updateQuantity(index, delta) {
+            if (cart[index].quantity + delta > 0) {
+                cart[index].quantity += delta;
+                localStorage.setItem('cart', JSON.stringify(cart));
+                renderCart();
+                updateCartCount();
+            }
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+            updateCartCount();
+        }
+
+        function openOrderForm() {
+            if (cart.length === 0) return;
+            closeCart();
+            document.getElementById('order-modal').classList.remove('hidden');
+            const details = cart.map(item => ${item.name} x ${item.quantity}).join(', ');
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('order-details').textContent = details;
+            document.getElementById('order-total').textContent = total.toLocaleString();
+        }
+
+        function closeOrderForm() {
+            document.getElementById('order-modal').classList.add('hidden');
+        }
+
+        document.getElementById('order-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const name = formData.get('name') || this.querySelector('input[type="text"]').value;
+            const phone = formData.get('phone') || this.querySelector('input[type="tel"]').value;
+            const address = formData.get('address') || this.querySelector('textarea').value;
+            const details = document.getElementById('order-details').textContent;
+            const total = document.getElementById('order-total').textContent;
+
+            const message = Halo Kynwear Store! Saya ingin pesan:\n${details}\nTotal: Rp ${total}\nNama: ${name}\nTelepon: ${phone}\nAlamat: ${address};
+            const whatsappUrl = https://wa.me/62897654310?text=${encodeURIComponent(message)};
+            window.open(whatsappUrl, '_blank');
+            alert('Pesanan dikirim ke WhatsApp! Terima kasih.');
+            cart = [];
+            localStorage.removeItem('cart');
+            updateCartCount();
+            closeOrderForm();
+            this.reset();
+        });
+
+        // Initialize
+        updateCartCount();
+    </script>
+
+</body>
+</html>

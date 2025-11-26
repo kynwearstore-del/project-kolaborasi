@@ -1,0 +1,133 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kynwear Store</title>
+  <meta name="description" content="Situs contoh dengan tema gradasi ungu dan pink.">
+  <style>
+    :root{
+      --grad-1: linear-gradient(135deg,#7c3aed 0%,#ec4899 100%);
+      --glass: rgba(255,255,255,0.08);
+      --card-bg: rgba(255,255,255,0.06);
+      --accent: rgba(255,255,255,0.12);
+      --radius: 14px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:var(--grad-1);color:#fff;line-height:1.45}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;font-weight:700}
+    nav ul{display:flex;gap:14px;list-style:none;padding:0;margin:0}
+    nav a{color:inherit;text-decoration:none;padding:8px 12px;border-radius:10px}
+    nav a:hover{background:var(--accent)}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:28px}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));padding:28px;border-radius:18px;backdrop-filter:blur(6px)}
+    h1{font-size:clamp(28px,5vw,44px);margin:0 0 12px}
+    p.lead{opacity:0.95;margin:0 0 18px}
+    .btn{display:inline-block;padding:10px 16px;border-radius:12px;background:rgba(255,255,255,0.12);text-decoration:none;color:#fff;font-weight:600}
+
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+    .card{padding:18px;border-radius:14px;background:var(--card-bg)}
+
+    footer{margin-top:40px;padding:20px 0;text-align:center;opacity:0.9}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;padding-bottom:10px}
+      nav ul{display:none}
+      .mobile-nav{display:block}
+    }
+    .mobile-nav{display:none}
+    .hamburger{background:transparent;border:none;color:inherit;font-size:22px}
+
+    /* Utility */
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .muted{opacity:0.85}
+    form input, form textarea{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#fff}
+    form label{display:block;margin-bottom:6px;font-size:14px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="logo.png" height="100 cm" width="100 cm">
+        <div>
+          <div style="font-weight:700">Kynwear Store</div>
+          <div style="font-size:12px;opacity:0.9">Toko Baju</div>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="about.html">Tentang</a></li>
+          <li><a href="services.html">Layanan</a></li>
+          <li><a href="gallery.html">Galeri</a></li>
+          <li><a href="contact.html">Kontak</a></li>
+        </ul>
+      </nav>
+
+      <div class="mobile-nav">
+        <button class="hamburger" onclick="toggleMobile()">☰</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-card">
+          <h1>Selamat datang di Kynwear Store</h1>
+          <p class="lead">Temukan pakaian trendy dan nyaman untuk gaya sehari-hari Anda. Belanja mudah, pengiriman cepat!</p>
+          <a class="btn" href="services.html">Lihat Layanan</a>
+
+          <div class="features" style="margin-top:18px">
+            <div class="card"><strong>Nyaman Dipakai</strong><div class="muted">Bahan lembut dan ringan untuk aktivitas harian.</div></div>
+            <div class="card"><strong>Desain Kekinian</strong><div class="muted">Model trendy yang mengikuti perkembangan fashion terbaru.</div></div>
+            <div class="card"><strong>Pilih Ukuran Lengkap</strong><div class="muted">Tersedia berbagai ukuran agar pas untuk semua bentuk tubuh.</div></div>
+          </div>
+        </div>
+
+        <div>
+          <div style="border-radius:18px;padding:18px;background:rgba(255,255,255,0.03);">
+            <h3 style="margin-top:0">Keunggulan Kami</h3>
+            <ul style="padding-left:18px">
+              <li>Kualitas bahan terbaik</li>
+              <li>Desain eksklusif</li>
+              <li>Pelayanan profesional</li>
+            </ul>
+            <p style="font-size:13px" class="muted">Kami akan menjamin kepuasan anda.</p>
+          </div>
+        </div>
+      </section>
+
+      <section style="margin-top:28px">
+        <div class="card">
+          <h2 style="margin-top:0">Mengapa Memilih Kynwear?</h2>
+          <p class="muted">Kynwear hadir untuk memberikan pengalaman berbelanja pakaian yang nyaman, mudah, dan berkualitas. Kami menghadirkan koleksi fashion modern dengan bahan yang nyaman dipakai, desain yang mengikuti tren terbaru, serta pilihan ukuran yang lengkap untuk semua bentuk tubuh.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © 2025 Kynwear Store. Semua hak dilindungi.
+    </footer>
+  </div>
+
+  <script>
+    function toggleMobile(){
+      const nav = document.querySelector('nav ul');
+      if(!nav) return;
+      if(nav.style.display === 'flex') nav.style.display='none'; else nav.style.display='flex';
+      nav.style.flexDirection='column';
+      nav.style.background='rgba(0,0,0,0.06)';
+      nav.style.position='absolute';nav.style.right='20px';nav.style.top='72px';nav.style.padding='12px';
+    }
+  </script>
+</body>
+</html>
